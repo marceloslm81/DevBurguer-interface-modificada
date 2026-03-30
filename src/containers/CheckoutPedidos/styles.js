@@ -11,15 +11,12 @@ export const Container = styled.div`
 `
 
 export const Header = styled.header`
- height: 50px;
- background: #181818;
- padding: 0 30px;
+ height: 80px;
+ background: #1f1f1f;
  display: flex;
  align-items: center;
  justify-content: space-between;
- position: relative;
- border-top: 1px solid rgba(255, 255, 255, 0.24);
- border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+ padding: 0 40px;
 `
 
 export const HeaderTitle = styled.strong`
@@ -103,19 +100,8 @@ export const ActionLink = styled(ReactLink)`
  font-weight: 500;
  text-decoration: none;
  position: relative;
- padding-left: 22px;
  line-height: 1;
  left: -30px;
-
- &::before {
-  content: '🧾';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 20px;
-  left: -10px;
- }
 `
 
 export const BannerSection = styled.section`
@@ -344,127 +330,6 @@ export const ContinueButton = styled.button`
   background: #c6c6c6;
   cursor: not-allowed;
  }
-`
-
-export const TrackSection = styled.section`
- max-width: 1280px;
- margin: 24px auto 0;
- background: #fff;
- border-radius: 10px;
- overflow: hidden;
-`
-
-export const TrackHeader = styled.div`
- background: #2f2f2f;
- color: #fff;
- padding: 14px 22px;
- display: flex;
- align-items: center;
- justify-content: space-between;
- gap: 12px;
-
- strong {
-  font-size: 22px;
-  font-family: "Road Rage", sans-serif;
-  letter-spacing: 0.6px;
- }
-
- span {
-  font-size: 14px;
-  font-family: "Poppins", sans-serif;
- }
-`
-
-export const TrackList = styled.div`
- padding: 8px 22px 22px;
-`
-
-export const TrackItem = styled.article`
- border-bottom: 1px solid #ececec;
- padding: 14px 0;
-
- &:last-child {
-  border-bottom: 0;
-  padding-bottom: 4px;
- }
-`
-
-export const TrackTop = styled.div`
- display: flex;
- align-items: center;
- justify-content: space-between;
- gap: 12px;
- margin-bottom: 8px;
-`
-
-export const TrackCode = styled.strong`
- color: #2d2d2d;
- font-size: 17px;
- font-family: "Poppins", sans-serif;
-`
-
-export const TrackStatus = styled.span`
- border-radius: 999px;
- padding: 6px 12px;
- font-size: 12px;
- font-family: "Poppins", sans-serif;
- font-weight: 700;
- text-transform: uppercase;
- background: ${({ $status }) => {
-  if ($status === 'pronto') return '#d6f5d8'
-  if ($status === 'a_caminho') return '#d9ecff'
-  if ($status === 'entregue') return '#e6dcff'
-  return '#ffeacc'
- }};
- color: ${({ $status }) => {
-  if ($status === 'pronto') return '#1c8033'
-  if ($status === 'a_caminho') return '#0054a6'
-  if ($status === 'entregue') return '#5f2c91'
-  return '#995d00'
- }};
-`
-
-export const TrackMeta = styled.div`
- display: flex;
- align-items: center;
- gap: 16px;
- flex-wrap: wrap;
- margin-bottom: 8px;
-
- span {
-  color: #6f6f6f;
-  font-size: 13px;
-  font-family: "Poppins", sans-serif;
- }
-
- strong {
-  color: #212121;
-  font-size: 15px;
-  font-family: "Poppins", sans-serif;
- }
-`
-
-export const TrackProducts = styled.div`
- display: flex;
- flex-wrap: wrap;
- gap: 8px;
-`
-
-export const TrackProduct = styled.span`
- background: #f5f5f5;
- color: #3b3b3b;
- font-size: 12px;
- font-family: "Poppins", sans-serif;
- padding: 4px 10px;
- border-radius: 999px;
-`
-
-export const EmptyTrackState = styled.div`
- color: #5f5f5f;
- font-size: 18px;
- font-family: "Poppins", sans-serif;
- text-align: center;
- padding: 26px 0 10px;
 `
 
 export const Footer = styled.footer`

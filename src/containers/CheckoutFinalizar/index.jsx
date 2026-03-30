@@ -144,6 +144,7 @@ export function CheckoutFinalizar() {
 
                 <NavLinks>
                     <NavLink to='/home'>Home</NavLink>
+                    <NavLink to='/meus-pedidos'>Meus Pedidos</NavLink>
                 </NavLinks>
 
                 <UserActions>
@@ -151,7 +152,7 @@ export function CheckoutFinalizar() {
                         <strong>Olá, {user?.name || 'visitante'}</strong>
                         <span onClick={handleLogout} style={{ cursor: 'pointer' }}>sair</span>
                     </ActionText>
-                    <ActionLink to='/checkout/pedidos'>Pedidos</ActionLink>
+                    <ActionLink to='/checkout/pedidos'>🛒 Carrinho</ActionLink>
                 </UserActions>
             </Header>
 

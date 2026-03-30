@@ -40,6 +40,7 @@ export function Contato() {
 
                 <NavLinks>
                     <NavLink to='/home'>Home</NavLink>
+                    <NavLink to='/meus-pedidos'>Meus Pedidos</NavLink>
                 </NavLinks>
 
                 <UserActions>
@@ -47,7 +48,7 @@ export function Contato() {
                         <strong>Olá, Marcelo</strong>
                         <span onClick={handleLogout} style={{ cursor: 'pointer' }}>Sair</span>
                     </ActionText>
-                    <ActionLink to='/checkout/pedidos'>Pedidos</ActionLink>
+                    <ActionLink to='/checkout/pedidos'>🛒 Carrinho</ActionLink>
                 </UserActions>
             </Header>
 

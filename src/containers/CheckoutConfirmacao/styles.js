@@ -11,15 +11,12 @@ export const Container = styled.div`
 `
 
 export const Header = styled.header`
- height: 50px;
- background: #181818;
- padding: 0 30px;
+ height: 80px;
+ background: #1f1f1f;
  display: flex;
  align-items: center;
  justify-content: space-between;
- position: relative;
- border-top: 1px solid rgba(255, 255, 255, 0.24);
- border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+ padding: 0 40px;
 `
 
 export const HeaderTitle = styled.strong`
@@ -103,19 +100,8 @@ export const ActionLink = styled(ReactLink)`
  font-weight: 500;
  text-decoration: none;
  position: relative;
- padding-left: 22px;
  line-height: 1;
  left: -30px;
-
- &::before {
-  content: '🧾';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 20px;
-  left: -10px;
- }
 `
 
 export const BannerSection = styled.section`

@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import Logo from '../../assets/img/Logo 1.png'
-import { api, getStoredUser } from '../../services/api'
-import { mapApiOrderToUi } from '../../utils/devburguerApi'
+import { getStoredUser } from '../../services/api'
 import {
     ActionLink,
     ActionText,
@@ -36,20 +35,9 @@ import {
     SummaryRow,
     SummaryTotal,
     TableHeader,
-    TrackCode,
-    TrackHeader,
-    TrackItem,
-    TrackList,
-    TrackMeta,
-    TrackProduct,
-    TrackProducts,
-    TrackSection,
-    TrackStatus,
-    TrackTop,
     TitleBar,
     UserActions,
     ValueText,
-    EmptyTrackState,
 } from './styles'
 
 const initialOrderItems = []
@@ -57,14 +45,6 @@ const initialOrderItems = []
 const formatCurrency = (value) => `R$ ${value.toFixed(2).replace('.', ',')}`
 const cartStorageKey = 'devburguer-checkout-cart'
 const draftStorageKey = 'devburguer-checkout-draft'
-const ordersStorageKey = 'devburguer-admin-orders'
-const maxTrackedOrders = 5
-const orderStatusLabels = {
-    em_preparacao: 'Em preparação',
-    pronto: 'Pronto',
-    a_caminho: 'A caminho',
-    entregue: 'Entregue',
-}
 const parsePrice = (value) => {
     if (typeof value === 'number') {
         return value
@@ -77,60 +57,7 @@ export function CheckoutPedidos() {
     const navigate = useNavigate()
     const user = getStoredUser()
     const [orderItems, setOrderItems] = useState(initialOrderItems)
-    const [trackedOrders, setTrackedOrders] = useState([])
     const [hasLoadedCart, setHasLoadedCart] = useState(false)
-
-    const loadTrackedOrders = async () => {
-        try {
-            const { data } = await api.get('/orders')
-            const list = Array.isArray(data) ? data.map(mapApiOrderToUi) : []
-            list.sort(
-                (a, b) =>
-                    new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
-            )
-            setTrackedOrders(list.slice(0, maxTrackedOrders))
-            return
-        } catch {
-            /* sem token ou API indisponível */
-        }
-
-        const cachedOrders = localStorage.getItem(ordersStorageKey)
-        if (!cachedOrders) {
-            setTrackedOrders([])
-            return
-        }
-
-        try {
-            const parsedOrders = JSON.parse(cachedOrders)
-            if (!Array.isArray(parsedOrders)) {
-                setTrackedOrders([])
-                return
-            }
-
-            const normalizedOrders = parsedOrders
-                .filter((order) => order && typeof order === 'object')
-                .map((order) => ({
-                    ...order,
-                    source: order.source || 'local',
-                    status: order.status || 'em_preparacao',
-                    items: Array.isArray(order.items) ? order.items : [],
-                    total: Number(order.total || 0),
-                }))
-                .sort(
-                    (firstOrder, secondOrder) =>
-                        new Date(secondOrder.createdAt || 0).getTime() -
-                        new Date(firstOrder.createdAt || 0).getTime()
-                )
-                .slice(0, maxTrackedOrders)
-
-            setTrackedOrders(normalizedOrders)
-            if (normalizedOrders.length !== parsedOrders.length) {
-                localStorage.setItem(ordersStorageKey, JSON.stringify(normalizedOrders))
-            }
-        } catch {
-            setTrackedOrders([])
-        }
-    }
 
     useEffect(() => {
         const cachedCart = localStorage.getItem(cartStorageKey)
@@ -163,26 +90,6 @@ export function CheckoutPedidos() {
         }
         localStorage.setItem(cartStorageKey, JSON.stringify(orderItems))
     }, [hasLoadedCart, orderItems])
-
-    useEffect(() => {
-        loadTrackedOrders()
-
-        const handleStorageChange = (event) => {
-            if (event.key && event.key !== ordersStorageKey) {
-                return
-            }
-
-            loadTrackedOrders()
-        }
-
-        const intervalId = window.setInterval(loadTrackedOrders, 2500)
-        window.addEventListener('storage', handleStorageChange)
-
-        return () => {
-            window.clearInterval(intervalId)
-            window.removeEventListener('storage', handleStorageChange)
-        }
-    }, [])
 
     const updateQuantity = (itemId, delta) => {
         setOrderItems((previousItems) => (
@@ -223,24 +130,6 @@ export function CheckoutPedidos() {
     const subtotal = orderItems.reduce((acc, item) => acc + item.price * item.quantity, 0)
     const deliveryFee = subtotal > 0 ? 5 : 0
     const total = subtotal + deliveryFee
-    const formatOrderDate = (value) => {
-        if (!value) {
-            return 'Data indisponível'
-        }
-
-        const parsedDate = new Date(value)
-        if (Number.isNaN(parsedDate.getTime())) {
-            return 'Data indisponível'
-        }
-
-        return parsedDate.toLocaleString('pt-BR', {
-            day: '2-digit',
-            month: '2-digit',
-            year: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-        })
-    }
 
     const handleLogout = () => {
         localStorage.removeItem('devburguer:userData')
@@ -254,6 +143,7 @@ export function CheckoutPedidos() {
 
                 <NavLinks>
                     <NavLink to='/home'>Home</NavLink>
+                    <NavLink to='/meus-pedidos'>Meus Pedidos</NavLink>
                 </NavLinks>
 
                 <UserActions>
@@ -261,7 +151,7 @@ export function CheckoutPedidos() {
                         <strong>Olá, {user?.name || 'visitante'}</strong>
                         <span onClick={handleLogout} style={{ cursor: 'pointer' }}>sair</span>
                     </ActionText>
-                    <ActionLink to='/checkout/pedidos'>Pedidos</ActionLink>
+                    <ActionLink to='/checkout/pedidos'>🛒 Carrinho</ActionLink>
                 </UserActions>
             </Header>
 
@@ -300,7 +190,7 @@ export function CheckoutPedidos() {
                             ) : (
                                 <EmptyState>Seu carrinho está vazio</EmptyState>
                             )}
-                            <AddMoreLink to='/cardapio'>‹ Adicionar mais produtos</AddMoreLink>
+                            <AddMoreLink to='/cardapio' state={{ category: 'todos' }}>‹ Adicionar mais produtos</AddMoreLink>
                         </OrderList>
                     </OrderCard>
 
@@ -325,41 +215,6 @@ export function CheckoutPedidos() {
                         </SummaryBody>
                     </SummaryCard>
                 </CheckoutGrid>
-                <TrackSection>
-                    <TrackHeader>
-                        <strong>Meus pedidos</strong>
-                        <span>Acompanhe o status atualizado pelo admin</span>
-                    </TrackHeader>
-                    <TrackList>
-                        {trackedOrders.length ? (
-                            trackedOrders.map((order) => (
-                                <TrackItem key={order.id}>
-                                    <TrackTop>
-                                        <TrackCode>Pedido #{order.code || '--- ---'}</TrackCode>
-                                        <TrackStatus $status={order.status}>
-                                            {orderStatusLabels[order.status] || 'Em preparação'}
-                                        </TrackStatus>
-                                    </TrackTop>
-                                    <TrackMeta>
-                                        <span>{formatOrderDate(order.createdAt)}</span>
-                                        <span>{order.customerName || 'Cliente'}</span>
-                                        <strong>{formatCurrency(Number(order.total || 0))}</strong>
-                                    </TrackMeta>
-                                    <TrackProducts>
-                                        {order.items.slice(0, 3).map((item, index) => (
-                                            <TrackProduct key={`${order.id}-${item.id || index}`}>
-                                                {item.quantity || 1}x {item.name || 'Produto'}
-                                            </TrackProduct>
-                                        ))}
-                                        {order.items.length > 3 && <TrackProduct>+{order.items.length - 3} itens</TrackProduct>}
-                                    </TrackProducts>
-                                </TrackItem>
-                            ))
-                        ) : (
-                            <EmptyTrackState>Nenhum pedido finalizado ainda.</EmptyTrackState>
-                        )}
-                    </TrackList>
-                </TrackSection>
             </MainContent>
 
             <Footer>Desenvolvido por Dvelloper - 2026 - Todos os direitos reservados</Footer>

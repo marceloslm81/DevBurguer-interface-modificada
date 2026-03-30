@@ -10,14 +10,12 @@ export const Container = styled.div`
 `
 
 export const Header = styled.header`
- height: 50px;
- background: #181818;
- padding: 0 30px;
+ height: 80px;
+ background: #1f1f1f;
  display: flex;
  align-items: center;
  justify-content: space-between;
- border-top: 1px solid rgba(255, 255, 255, 0.24);
- border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+ padding: 0 40px;
 `
 
 export const Brand = styled.div`
@@ -120,19 +118,8 @@ export const ActionLink = styled(ReactLink)`
  font-weight: 500;
  text-decoration: none;
  position: relative;
- padding-left: 22px;
  line-height: 1;
  left: -30px;
-
- &::before {
-  content: '🧾';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 20px;
-  left: -10px;
- }
 `
 
 export const BannerSection = styled.section`
@@ -170,7 +157,7 @@ export const SectionTitle = styled.h2`
  color: ${({ color }) => color || '#68bf2f'};
  font-size: 36px;
  font-family: "Poppins", sans-serif;
- margin-bottom: 20px;
+ margin-bottom: 80px;
  font-weight: 700;
  display: flex;
  flex-direction: column;
@@ -188,8 +175,9 @@ export const SectionTitle = styled.h2`
 
 export const CategoryGrid = styled.section`
  display: grid;
- grid-template-columns: repeat(4, minmax(0, 1fr));
- gap: 16px;
+ grid-template-columns: repeat(4, 300px);
+ justify-content: center;
+ gap: 20px;
  text-align: center;
  margin-bottom: 80px;
 `
@@ -199,7 +187,8 @@ export const CategoryLink = styled(ReactLink)`
 `
 
 export const CategoryCard = styled.article`
- height: 160px;
+ height: 230px;
+ width: 100%;
  border-radius: 16px;
  padding: 16px 14px;
  display: flex;
@@ -231,29 +220,29 @@ export const OfferGrid = styled.section`
 export const OfferViewport = styled.div`
  overflow: hidden;
  width: 1196px;
- padding-top: 34px;
+ padding-top: 80px;
 `
 
 export const OfferTrack = styled.div`
  display: flex;
- gap: 28px;
+ gap: 30px;
  transform: translateX(${({ $offset }) => `-${$offset}px`});
  transition: transform 0.35s ease;
 `
 
 export const OfferSlide = styled.div`
- flex: 0 0 280px;
- max-width: 280px;
+ flex: 0 0 380px;
+ max-width: 380px;
 `
 
 export const OfferCard = styled.article`
- background: #fff;
+ background: linear-gradient(145deg, #ffffff 0%, #f3ebff 100%);
  border-radius: 16px;
- min-height: 280px;
+ min-height: 290px;
  width: 100%;
- max-width: 280px;
+ max-width: 380px;
  justify-self: center;
- padding: 12px 12px 10px;
+ padding: 16px 16px 14px;
  display: flex;
  flex-direction: column;
  box-shadow: 0 9px 18px rgba(0, 0, 0, 0.1);
@@ -263,26 +252,26 @@ export const OfferCard = styled.article`
 
  &:hover {
   transform: translateY(-4px);
-  box-shadow: inset 0 0 0 999px rgba(0, 0, 0, 0.18), 0 14px 24px rgba(151, 88, 166, 0.22);
+  box-shadow: 0 14px 24px rgba(151, 88, 166, 0.22);
  }
 `
 
 export const OfferImage = styled.img`
- width: 160px;
- height: 80px;
+ width: 280px;
+ height: 140px;
  object-fit: contain;
  position: absolute;
- top: -28px;
+ top: -60px;
  left: 50%;
  transform: translateX(-50%);
  z-index: 2;
 `
 
 export const OfferCardBody = styled.div`
- margin-top: 44px;
+ margin-top: 80px;
  display: flex;
  flex-direction: column;
- gap: 4px;
+ gap: 6px;
 `
 
 export const OfferName = styled.h4`

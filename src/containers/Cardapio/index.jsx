@@ -168,6 +168,12 @@ export function Cardapio() {
     const [activeCategory, setActiveCategory] = useState(location.state?.category || 'todos')
 
     useEffect(() => {
+        if (!location.state?.category) {
+            navigate('/home', { replace: true })
+        }
+    }, [location.state, navigate])
+
+    useEffect(() => {
         let cancelled = false
         ;(async () => {
             try {

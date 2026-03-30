@@ -230,7 +230,7 @@ export function Home() {
 
                 <NavLinks>
                     <NavLink to='/home'>Home</NavLink>
-                    <NavLink to='/cardapio'>Cardápio</NavLink>
+                    <NavLink to='/meus-pedidos'>Meus Pedidos</NavLink>
                     <NavLink to='/contato'>Contato</NavLink>
                     <NavLink to='/admin/produtos'>Admin</NavLink>
                 </NavLinks>
@@ -240,7 +240,7 @@ export function Home() {
                         <strong>Olá, {user?.name || 'visitante'}</strong>
                         <span onClick={handleLogout}>Sair</span>
                     </ActionText>
-                    <ActionLink to='/checkout/pedidos'>Pedidos</ActionLink>
+                    <ActionLink to='/checkout/pedidos'>🛒 Carrinho</ActionLink>
                 </UserActions>
             </Header>
 

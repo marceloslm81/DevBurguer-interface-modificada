@@ -9,6 +9,7 @@ import { CheckoutPedidos } from '../containers/CheckoutPedidos'
 import { Home } from '../containers/Home'
 import { AdminListarProdutos } from '../containers/AdminListarProdutos'
 import { Contato } from '../containers/Contato'
+import { MeusPedidos } from '../containers/MeusPedidos'
 
 export const router = createBrowserRouter([
     {
@@ -22,6 +23,10 @@ export const router = createBrowserRouter([
     {
         path: '/contato',
         element: <Contato />,
+    },
+    {
+        path: '/meus-pedidos',
+        element: <MeusPedidos />,
     },
     {
         path: '/cardapio',

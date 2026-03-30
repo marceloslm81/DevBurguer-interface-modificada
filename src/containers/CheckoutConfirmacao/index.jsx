@@ -39,6 +39,7 @@ export function CheckoutConfirmacao() {
 
                 <NavLinks>
                     <NavLink to='/home'>Home</NavLink>
+                    <NavLink to='/meus-pedidos'>Meus Pedidos</NavLink>
                 </NavLinks>
 
                 <UserActions>
@@ -46,7 +47,7 @@ export function CheckoutConfirmacao() {
                         <strong>Olá, {user?.name || 'visitante'}</strong>
                         <span onClick={handleLogout} style={{ cursor: 'pointer' }}>sair</span>
                     </ActionText>
-                    <ActionLink to='/checkout/pedidos'>Pedidos</ActionLink>
+                    <ActionLink to='/checkout/pedidos'>🛒 Carrinho</ActionLink>
                 </UserActions>
             </Header>
 

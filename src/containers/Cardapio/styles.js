@@ -97,19 +97,20 @@ export const SectionTitle = styled.h2`
 
 export const CardsGrid = styled.section`
  display: grid;
- grid-template-columns: repeat(3, 280px);
+ grid-template-columns: repeat(3, 380px);
  justify-content: center;
- gap: 50px;
+ gap: 80px 40px;
+ margin-top: 40px;
 `
 
 export const ItemCard = styled.article`
- min-height: 280px;
+ min-height: 290px;
  width: 100%;
- max-width: 280px;
+ max-width: 380px;
  justify-self: center;
  background: linear-gradient(145deg, #ffffff 0%, #f3ebff 100%);
  border-radius: 16px;
- padding: 12px 12px 10px;
+ padding: 16px 16px 14px;
  box-shadow: 0 9px 18px rgba(0, 0, 0, 0.1);
  display: flex;
  flex-direction: column;
@@ -119,7 +120,7 @@ export const ItemCard = styled.article`
 
  &:hover {
   transform: translateY(-4px);
-  box-shadow: inset 0 0 0 999px rgba(0, 0, 0, 0.18), 0 14px 24px rgba(151, 88, 166, 0.22);
+  box-shadow: 0 14px 24px rgba(151, 88, 166, 0.22);
  }
 `
 
@@ -148,21 +149,21 @@ export const CardFooter = styled.div`
 `
 
 export const ItemImage = styled.img`
- width: 160px;
- height: 80px;
+ width: 280px;
+ height: 140px;
  object-fit: contain;
  position: absolute;
- top: -28px;
+ top: -60px;
  left: 50%;
  transform: translateX(-50%);
  z-index: 2;
 `
 
 export const CardBody = styled.div`
- margin-top: 44px;
+ margin-top: 80px;
  display: flex;
  flex-direction: column;
- gap: 4px;
+ gap: 6px;
 `
 
 export const CardName = styled.h3`
